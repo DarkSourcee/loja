@@ -1,0 +1,19 @@
+.header{
+    background:#111;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#d4af37 !important;
+}
+
+.menu-link{
+    color:white !important;
+    margin-left:20px;
+    font-size:16px;
+}
+
+.menu-link:hover{
+    color:#d4af37 !important;
+}
