@@ -1,7 +1,10 @@
+import velaImg from "../../assets/images/vela.png";
+import guiasImg from "../../assets/images/guias.png";
+
 function Categories() {
   const categorias = [
-    { nome: "Velas", img: "/src/assets/images/vela.png" },
-    { nome: "Guias", img: "/src/assets/images/guias.png" },
+    { nome: "Velas", img: velaImg },
+    { nome: "Guias", img: guiasImg },
     { nome: "Ervas", img: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5" },
     { nome: "Defumadores", img: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108" },
   ];
