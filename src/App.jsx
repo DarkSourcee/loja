@@ -3,7 +3,7 @@ import Footer from "./components/Footer/Footer"
 import Header from "./components/header/Header"
 import Home from "./pages/Home"
 import CartPage from "./pages/CartPage"
-import { BrowserRouter, Routes, Route } from "react-router-dom"
+import { HashRouter, Routes, Route } from "react-router-dom"
 import Contact from "./pages/Contact"
 import { CartProvider } from "./context/CartContext"
 import CartSidebar from "./components/CartSidebar/CartSidebar"
@@ -11,7 +11,7 @@ import CartSidebar from "./components/CartSidebar/CartSidebar"
 function App() {
   return (
     <CartProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Header />
         <CartSidebar />
         <Routes>
@@ -21,7 +21,7 @@ function App() {
           <Route path="/carrinho" element={<CartPage />} />
         </Routes>
         <Footer />
-      </BrowserRouter>
+      </HashRouter>
     </CartProvider>
   )
 }
