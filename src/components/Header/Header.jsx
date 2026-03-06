@@ -1,26 +1,22 @@
-import "./Header.css"
-import { useContext } from "react"
-import { CartContext } from "../../context/CartContext"
+import "./Header.css";
+import { useContext } from "react";
+import { CartContext } from "../../context/CartContext";
+import { Link } from "react-router-dom"; // ✅ Import do Link
 
 function Header() {
-  const { cart } = useContext(CartContext)
+  const { cart } = useContext(CartContext);
 
-  const totalItens = cart.reduce(
-    (acc, item) => acc + item.quantidade,
-    0
-  )
+  const totalItens = cart.reduce((acc, item) => acc + item.quantidade, 0);
 
   return (
-
     <nav className="navbar navbar-expand-lg navbar-dark header">
-
       <div className="container">
 
-        <a className="navbar-brand logo" href="#">
+        <Link className="navbar-brand logo" to="/">
           7 Caminhos
-        </a>
+        </Link>
 
-        <button 
+        <button
           className="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
@@ -30,23 +26,22 @@ function Header() {
         </button>
 
         <div className="collapse navbar-collapse justify-content-end" id="menu">
-
           <ul className="navbar-nav">
 
             <li className="nav-item">
-              <a className="nav-link menu-link" href="/">Início</a>
+              <Link className="nav-link menu-link" to="/">Início</Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link menu-link" href="#">Loja</a>
+              <Link className="nav-link menu-link" to="#">Loja</Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link menu-link" href="/sobre">Sobre</a>
+              <Link className="nav-link menu-link" to="/sobre">Sobre</Link>
             </li>
 
             <li className="nav-item">
-              <a className="nav-link menu-link" href="/contato">Contato</a>
+              <Link className="nav-link menu-link" to="/contato">Contato</Link>
             </li>
 
           </ul>
@@ -57,24 +52,17 @@ function Header() {
             data-bs-target="#cartSidebar"
           >
             🛒 Carrinho
-
             {totalItens > 0 && (
-              <span
-                className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-              >
+              <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                 {totalItens}
               </span>
             )}
-
           </button>
 
         </div>
-
       </div>
-
     </nav>
-
-  )
+  );
 }
 
-export default Header
+export default Header;
